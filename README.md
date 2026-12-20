@@ -1,3 +1,5 @@
+![Uploading 截屏2026-12-21 02.01.13.png…]()
+<img width="663" height="735" alt="截屏2026-12-21 01 53 30" src="https://github.com/user-attachments/assets/35368454-82ab-4a3f-9d96-509760756adb" />
 # Gemini-Antigravity-Clarify
 
 Smart clarifying questions for **Gemini Web** & **Antigravity** — ask before or after answering with configurable depth, focus presets, and minimal clickable option cards.
