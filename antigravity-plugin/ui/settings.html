@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Clarify Settings</title>
+<style>
+  :root {
+    --page-grad: radial-gradient(120% 90% at 15% 0%, rgba(59, 130, 246, 0.22) 0%, rgba(147, 197, 253, 0.14) 38%, rgba(255, 255, 255, 0) 75%),
+      linear-gradient(160deg, #eef5ff 0%, #f5f9ff 45%, #edf4ff 100%);
+    --card-bg: rgba(255, 255, 255, 0.72);
+    --card-hover: rgba(255, 255, 255, 0.92);
+    --ink: #0f172a;
+    --muted: #526074;
+    --border: rgba(30, 64, 175, 0.12);
+    --border-hover: rgba(37, 99, 235, 0.35);
+    --sel-bg: #0f172a;
+    --sel-ink: #ffffff;
+    --sel-muted: rgba(255, 255, 255, 0.76);
+    --sel-dot: #ffffff;
+    --shadow: 0 10px 30px rgba(37, 99, 235, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --page-grad: radial-gradient(120% 90% at 15% 0%, rgba(59, 130, 246, 0.28) 0%, rgba(30, 64, 175, 0.16) 42%, rgba(15, 23, 42, 0) 78%),
+        linear-gradient(160deg, #0b1220 0%, #0e1729 52%, #0a101d 100%);
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-hover: rgba(255, 255, 255, 0.11);
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-hover: rgba(96, 165, 250, 0.5);
+      --sel-bg: #ffffff;
+      --sel-ink: #0f172a;
+      --sel-muted: rgba(15, 23, 42, 0.68);
+      --sel-dot: #0f172a;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+    }
+  }
+  html[data-theme="dark"] {
+    --page-grad: radial-gradient(120% 90% at 15% 0%, rgba(59, 130, 246, 0.28) 0%, rgba(30, 64, 175, 0.16) 42%, rgba(15, 23, 42, 0) 78%),
+      linear-gradient(160deg, #0b1220 0%, #0e1729 52%, #0a101d 100%);
+    --card-bg: rgba(255, 255, 255, 0.06);
+    --card-hover: rgba(255, 255, 255, 0.11);
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: rgba(148, 163, 184, 0.18);
+    --border-hover: rgba(96, 165, 250, 0.5);
+    --sel-bg: #ffffff;
+    --sel-ink: #0f172a;
+    --sel-muted: rgba(15, 23, 42, 0.68);
+    --sel-dot: #0f172a;
+    --shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    background: var(--page-grad);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif);
+    font-size: 13.5px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+    padding: 28px 22px 44px;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  .head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; margin-bottom: 22px; border-bottom: 1px solid var(--border); }
+  .title { font-size: 20px; font-weight: 700; letter-spacing: -0.025em; }
+  .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .head-right { display: flex; align-items: center; gap: 8px; }
+  .pill-btn {
+    padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--card-bg); color: var(--ink); font-size: 11.5px; font-weight: 600;
+    cursor: pointer; backdrop-filter: blur(10px); transition: all 0.18s ease;
+  }
+  .pill-btn:hover { background: var(--sel-bg); color: var(--sel-ink); border-color: var(--sel-bg); }
+  .status { font-size: 11.5px; color: var(--muted); min-width: 48px; text-align: right; }
+  .group { margin-bottom: 20px; }
+  .group.disabled { opacity: 0.42; pointer-events: none; }
+  .label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.01em; }
+  .stack { display: flex; flex-direction: column; gap: 8px; }
+  .row-card, .seg-item {
+    border: 1px solid var(--border); background: var(--card-bg); backdrop-filter: blur(12px);
+    box-shadow: var(--shadow); cursor: pointer; transition: all 0.18s ease;
+  }
+  .row-card { display: flex; align-items: flex-start; gap: 11px; padding: 12px 14px; border-radius: 13px; }
+  .row-card:hover, .seg-item:hover { background: var(--card-hover); border-color: var(--border-hover); transform: translateY(-1px); }
+  .row-card input { margin-top: 3px; accent-color: var(--sel-dot); width: 15px; height: 15px; }
+  .row-title { font-weight: 600; font-size: 13.5px; }
+  .row-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .seg { display: grid; gap: 8px; }
+  .seg-2 { grid-template-columns: 1fr 1fr; }
+  .seg-3 { grid-template-columns: repeat(3, 1fr); }
+  .seg-item { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 11px 8px; border-radius: 12px; }
+  .seg-item input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg-main { font-weight: 600; font-size: 13px; }
+  .seg-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .row-card:has(input:checked), .seg-item:has(input:checked) { background: var(--sel-bg); border-color: var(--sel-bg); color: var(--sel-ink); }
+  .row-card:has(input:checked) .row-desc, .seg-item:has(input:checked) .seg-sub { color: var(--sel-muted); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  select, textarea {
+    width: 100%; padding: 9px 11px; border-radius: 11px; border: 1px solid var(--border);
+    background: var(--card-bg); color: var(--ink); font: inherit; font-size: 13px;
+    backdrop-filter: blur(10px); outline: none; transition: border-color 0.16s;
+  }
+  select:focus, textarea:focus { border-color: var(--border-hover); }
+  .hint-box { margin-top: 9px; padding: 9px 12px; border-radius: 10px; background: var(--card-bg); border: 1px solid var(--border); color: var(--muted); font-size: 12px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <div>
+      <div class="title">Clarify</div>
+      <div class="sub" data-i18n="subtitle">先澄清需求，再精准回答</div>
+    </div>
+    <div class="head-right">
+      <span id="save-status" class="status"></span>
+      <button type="button" id="lang-btn" class="pill-btn">EN</button>
+    </div>
+  </header>
+
+  <section class="group">
+    <span class="label" data-i18n="modeTitle">追问模式</span>
+    <div class="stack">
+      <label class="row-card">
+        <input type="radio" name="mode" value="smart" />
+        <div><div class="row-title" data-i18n="modeSmart">智能追问</div><div class="row-desc" data-i18n="modeSmartDesc">需求模糊或复杂时提问，简单明确的问题直接回答</div></div>
+      </label>
+      <label class="row-card">
+        <input type="radio" name="mode" value="always" />
+        <div><div class="row-title" data-i18n="modeAlways">每次都追问</div><div class="row-desc" data-i18n="modeAlwaysDesc">每次发送提问都弹出选项澄清卡片</div></div>
+      </label>
+      <label class="row-card">
+        <input type="radio" name="mode" value="off" />
+        <div><div class="row-title" data-i18n="modeOff">不追问（已关闭）</div><div class="row-desc" data-i18n="modeOffDesc">暂停自动澄清，直接回答所有问题</div></div>
+      </label>
+    </div>
+  </section>
+
+  <div id="active-section">
+    <section class="group">
+      <span class="label" data-i18n="timingTitle">提问时机</span>
+      <div class="seg seg-2">
+        <label class="seg-item"><input type="radio" name="timing" value="before" /><span class="seg-main" data-i18n="timingBefore">回答前提问</span><span class="seg-sub" data-i18n="timingBeforeSub">先给选项，提交后再回答</span></label>
+        <label class="seg-item"><input type="radio" name="timing" value="after" /><span class="seg-main" data-i18n="timingAfter">回答后提问</span><span class="seg-sub" data-i18n="timingAfterSub">先完整回答，末尾附追问</span></label>
+      </div>
+    </section>
+
+    <section class="group">
+      <span class="label" data-i18n="intensityTitle">提问强度</span>
+      <div class="seg seg-3">
+        <label class="seg-item"><input type="radio" name="intensity" value="brief" /><span class="seg-main" data-i18n="intensityBrief">简略</span><span class="seg-sub" data-i18n="intensityBriefSub">1–2 题</span></label>
+        <label class="seg-item"><input type="radio" name="intensity" value="normal" /><span class="seg-main" data-i18n="intensityNormal">普通</span><span class="seg-sub" data-i18n="intensityNormalSub">2–3 题</span></label>
+        <label class="seg-item"><input type="radio" name="intensity" value="detailed" /><span class="seg-main" data-i18n="intensityDetailed">细致</span><span class="seg-sub" data-i18n="intensityDetailedSub">3–5 题</span></label>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="grid-2">
+        <div>
+          <label class="label" for="preset" data-i18n="presetTitle">场景预设</label>
+          <select id="preset">
+            <option value="general" data-i18n="presetGeneral">通用澄清</option>
+            <option value="study" data-i18n="presetStudy">学习备考</option>
+            <option value="coding" data-i18n="presetCoding">编程技术</option>
+            <option value="writing" data-i18n="presetWriting">写作润色</option>
+            <option value="research" data-i18n="presetResearch">调研分析</option>
+            <option value="planning" data-i18n="presetPlanning">规划方案</option>
+            <option value="brainstorm" data-i18n="presetBrainstorm">创意脑暴</option>
+            <option value="custom" data-i18n="presetCustom">自定义重点</option>
+          </select>
+        </div>
+        <div>
+          <label class="label" for="language" data-i18n="qLangTitle">追问语言</label>
+          <select id="language">
+            <option value="auto" data-i18n="langAuto">跟随提问语言</option>
+            <option value="zh" data-i18n="langZh">始终简体中文</option>
+            <option value="en" data-i18n="langEn">Always English</option>
+          </select>
+        </div>
+      </div>
+      <div class="hint-box" id="preset-hint"></div>
+    </section>
+
+    <section class="group hidden" id="custom-wrap">
+      <label class="label" for="custom-prompt" data-i18n="customTitle">自定义追问侧重点</label>
+      <textarea id="custom-prompt" rows="2"></textarea>
+    </section>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const I18N = {
+    zh: {
+      subtitle: '先澄清需求，再精准回答',
+      modeTitle: '追问模式',
+      modeSmart: '智能追问',
+      modeSmartDesc: '需求模糊或复杂时提问，简单明确的问题直接回答',
+      modeAlways: '每次都追问',
+      modeAlwaysDesc: '每次发送提问都弹出选项澄清卡片',
+      modeOff: '不追问（已关闭）',
+      modeOffDesc: '暂停自动澄清，直接回答所有问题',
+      timingTitle: '提问时机',
+      timingBefore: '回答前提问',
+      timingBeforeSub: '先给选项，提交后再回答',
+      timingAfter: '回答后提问',
+      timingAfterSub: '先完整回答，末尾附追问',
+      intensityTitle: '提问强度',
+      intensityBrief: '简略',
+      intensityBriefSub: '1–2 题',
+      intensityNormal: '普通',
+      intensityNormalSub: '2–3 题',
+      intensityDetailed: '细致',
+      intensityDetailedSub: '3–5 题',
+      presetTitle: '场景预设',
+      presetGeneral: '通用澄清',
+      presetStudy: '学习备考',
+      presetCoding: '编程技术',
+      presetWriting: '写作润色',
+      presetResearch: '调研分析',
+      presetPlanning: '规划方案',
+      presetBrainstorm: '创意脑暴',
+      presetCustom: '自定义重点',
+      qLangTitle: '追问语言',
+      langAuto: '跟随提问语言',
+      langZh: '始终简体中文',
+      langEn: 'Always English',
+      customTitle: '自定义追问侧重点',
+      saved: '已保存',
+      langBtn: 'EN',
+      hints: {
+        general: '围绕目标、背景与输出偏好进行平衡追问',
+        study: '侧重当前基础、目标分数、可用时间与薄弱项',
+        coding: '侧重语言框架、运行环境、约束与代码输出格式',
+        writing: '侧重目标读者、语体风格、篇幅结构与重点',
+        research: '侧重对比维度、决策标准、深度与呈现格式',
+        planning: '侧重时间周期、预算资源、优先级与执行颗粒度',
+        brainstorm: '侧重受众定位、调性风格、创新尺度与限制',
+        custom: '使用下方自定义的侧重点引导提问'
+      }
+    },
+    en: {
+      subtitle: 'Clarify intent, get sharper answers',
+      modeTitle: 'Clarify Mode',
+      modeSmart: 'Smart Clarify',
+      modeSmartDesc: 'Ask when ambiguous; answer simple prompts directly',
+      modeAlways: 'Always Clarify',
+      modeAlwaysDesc: 'Show clarifying options on every request',
+      modeOff: 'Off (No Questions)',
+      modeOffDesc: 'Answer directly without clarifying rounds',
+      timingTitle: 'Question Timing',
+      timingBefore: 'Ask Before',
+      timingBeforeSub: 'Options first, answer after submit',
+      timingAfter: 'Ask After',
+      timingAfterSub: 'Full answer first, follow-ups at end',
+      intensityTitle: 'Question Depth',
+      intensityBrief: 'Brief',
+      intensityBriefSub: '1–2 Qs',
+      intensityNormal: 'Normal',
+      intensityNormalSub: '2–3 Qs',
+      intensityDetailed: 'Detailed',
+      intensityDetailedSub: '3–5 Qs',
+      presetTitle: 'Focus Preset',
+      presetGeneral: 'General',
+      presetStudy: 'Study & Exam',
+      presetCoding: 'Coding & Tech',
+      presetWriting: 'Writing',
+      presetResearch: 'Research',
+      presetPlanning: 'Planning',
+      presetBrainstorm: 'Brainstorm',
+      presetCustom: 'Custom Focus',
+      qLangTitle: 'Question Language',
+      langAuto: 'Match Prompt',
+      langZh: 'Simplified Chinese',
+      langEn: 'Always English',
+      customTitle: 'Custom Clarification Focus',
+      saved: 'Saved',
+      langBtn: '中文',
+      hints: {
+        general: 'Balanced questions on goals, context, and format',
+        study: 'Focus on level, target score, time, and weak areas',
+        coding: 'Focus on stack, environment, constraints, and format',
+        writing: 'Focus on audience, tone, length, and key points',
+        research: 'Focus on criteria, depth, recency, and layout',
+        planning: 'Focus on timeline, budget, priorities, and steps',
+        brainstorm: 'Focus on audience, vibe, boldness, and limits',
+        custom: 'Use your custom clarification focus below'
+      }
+    }
+  };
+
+  const state = {
+    mode: 'smart', timing: 'before', intensity: 'normal',
+    preset: 'general', customPrompt: '', uiLanguage: 'zh', language: 'auto'
+  };
+  let nextId = 1;
+  let saveTimer = null;
+  let statusTimer = null;
+
+  function applyTheme(ctx) {
+    if (!ctx) return;
+    if (ctx.theme) document.documentElement.dataset.theme = ctx.theme;
+    const vars = ctx.styles && ctx.styles.variables;
+    if (vars && typeof vars === 'object') {
+      Object.keys(vars).forEach((k) => {
+        document.documentElement.style.setProperty(k, vars[k]);
+      });
+    }
+  }
+
+  function dict() {
+    return I18N[state.uiLanguage === 'en' ? 'en' : 'zh'];
+  }
+
+  function render() {
+    const d = dict();
+    document.documentElement.lang = state.uiLanguage === 'en' ? 'en' : 'zh-CN';
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const k = el.getAttribute('data-i18n');
+      if (d[k]) el.textContent = d[k];
+    });
+    document.getElementById('lang-btn').textContent = d.langBtn;
+    ['mode', 'timing', 'intensity'].forEach((name) => {
+      const el = document.querySelector(`input[name="${name}"][value="${state[name]}"]`);
+      if (el) el.checked = true;
+    });
+    document.getElementById('preset').value = state.preset || 'general';
+    document.getElementById('language').value = state.language || 'auto';
+    const customEl = document.getElementById('custom-prompt');
+    if (document.activeElement !== customEl) customEl.value = state.customPrompt || '';
+    document.getElementById('preset-hint').textContent = d.hints[state.preset] || d.hints.general;
+    document.getElementById('custom-wrap').classList.toggle('hidden', state.preset !== 'custom');
+    document.getElementById('active-section').classList.toggle('disabled', state.mode === 'off');
+  }
+
+  function postRpc(method, params, id) {
+    const msg = { jsonrpc: '2.0', method, params: params || {} };
+    if (id !== undefined) msg.id = id;
+    window.parent.postMessage(msg, '*');
+  }
+
+  function showSaved() {
+    const el = document.getElementById('save-status');
+    el.textContent = dict().saved;
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => { el.textContent = ''; }, 1400);
+  }
+
+  function persist(patch) {
+    Object.assign(state, patch);
+    render();
+    postRpc('tools/call', { name: 'save_clarify_settings', arguments: Object.assign({}, state) }, nextId++);
+    showSaved();
+  }
+
+  window.addEventListener('message', (ev) => {
+    const data = ev.data;
+    if (!data || data.jsonrpc !== '2.0') return;
+    if (data.id === 0 && data.result && data.result.hostContext) {
+      applyTheme(data.result.hostContext);
+      postRpc('ui/notifications/initialized', {});
+      return;
+    }
+    if (data.method === 'ui/notifications/host-context-changed') {
+      applyTheme(data.params);
+    } else if (data.method === 'ui/notifications/tool-result') {
+      const sc = data.params && data.params.structuredContent;
+      if (sc && typeof sc === 'object') {
+        Object.assign(state, sc);
+        render();
+      }
+    }
+  });
+
+  document.getElementById('lang-btn').addEventListener('click', () => {
+    persist({ uiLanguage: state.uiLanguage === 'en' ? 'zh' : 'en' });
+  });
+  ['mode', 'timing', 'intensity'].forEach((name) => {
+    document.querySelectorAll(`input[name="${name}"]`).forEach((el) => {
+      el.addEventListener('change', () => persist({ [name]: el.value }));
+    });
+  });
+  ['preset', 'language'].forEach((id) => {
+    document.getElementById(id).addEventListener('change', (e) => persist({ [id]: e.target.value }));
+  });
+  document.getElementById('custom-prompt').addEventListener('input', (e) => {
+    state.customPrompt = e.target.value;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => persist({ customPrompt: state.customPrompt.trim() }), 350);
+  });
+
+  render();
+  postRpc('ui/initialize', {
+    protocolVersion: '2025-11-25',
+    appInfo: { name: 'Clarify', version: '1.0.0' },
+    appCapabilities: {}
+  }, 0);
+})();
+</script>
+</body>
+</html>

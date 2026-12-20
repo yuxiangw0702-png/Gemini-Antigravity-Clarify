@@ -1,0 +1,11 @@
+{
+  "name": "gemini-clarify",
+  "displayName": "Clarify",
+  "version": "1.0.0",
+  "description": "Smart clarifying questions with clickable option cards, configurable depth (Brief/Normal/Detailed), timing (Ask Before/After), focus presets, and bilingual sidebar settings.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open Clarify settings panel",
+    "Help me plan a study roadmap (ask clarifying questions first)"
+  ]
+}

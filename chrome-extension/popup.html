@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Clarify</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="Logo" class="logo" />
+        <div>
+          <h1>Gemini Clarify</h1>
+          <p class="subtitle" data-i18n="subtitle">先澄清需求，再精准回答</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <button type="button" id="ui-lang-btn" class="lang-btn" title="Switch UI Language">EN</button>
+        <span id="status-badge" class="badge">智能追问</span>
+      </div>
+    </header>
+
+    <section class="section">
+      <label class="section-title" data-i18n="modeTitle">追问模式</label>
+      <div class="mode-list" id="mode-list">
+        <label class="mode-item">
+          <input type="radio" name="mode" value="smart" />
+          <div class="mode-info">
+            <div class="mode-name">
+              <span data-i18n="modeSmart">智能追问</span>
+              <span class="tag" data-i18n="recommended">推荐</span>
+            </div>
+            <div class="mode-desc" data-i18n="modeSmartDesc">需求模糊或复杂时提问，简单明确的问题直接回答</div>
+          </div>
+        </label>
+        <label class="mode-item">
+          <input type="radio" name="mode" value="always" />
+          <div class="mode-info">
+            <div class="mode-name" data-i18n="modeAlways">每次都追问</div>
+            <div class="mode-desc" data-i18n="modeAlwaysDesc">每次发送提问都触发选项澄清（提交选项后不再循环）</div>
+          </div>
+        </label>
+        <label class="mode-item">
+          <input type="radio" name="mode" value="off" />
+          <div class="mode-info">
+            <div class="mode-name" data-i18n="modeOff">不追问（已关闭）</div>
+            <div class="mode-desc" data-i18n="modeOffDesc">暂停自动追问，仍可手动点击解析页面里的选项</div>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section class="section" id="active-options">
+      <div class="sub-block">
+        <label class="section-title" data-i18n="timingTitle">提问时机</label>
+        <div class="seg-group seg-2" id="timing-group">
+          <label class="seg-item">
+            <input type="radio" name="timing" value="before" />
+            <span class="seg-label" data-i18n="timingBefore">回答前提问</span>
+            <span class="seg-sub" data-i18n="timingBeforeSub">先给选项，提交后再作答</span>
+          </label>
+          <label class="seg-item">
+            <input type="radio" name="timing" value="after" />
+            <span class="seg-label" data-i18n="timingAfter">回答后提问</span>
+            <span class="seg-sub" data-i18n="timingAfterSub">先完整回答，末尾附追问</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="sub-block">
+        <label class="section-title" data-i18n="intensityTitle">提问强度</label>
+        <div class="seg-group seg-3" id="intensity-group">
+          <label class="seg-item">
+            <input type="radio" name="intensity" value="brief" />
+            <span class="seg-label" data-i18n="intensityBrief">简略</span>
+            <span class="seg-sub" data-i18n="intensityBriefSub">1-2 题</span>
+          </label>
+          <label class="seg-item">
+            <input type="radio" name="intensity" value="normal" />
+            <span class="seg-label" data-i18n="intensityNormal">普通</span>
+            <span class="seg-sub" data-i18n="intensityNormalSub">2-3 题</span>
+          </label>
+          <label class="seg-item">
+            <input type="radio" name="intensity" value="detailed" />
+            <span class="seg-label" data-i18n="intensityDetailed">细致</span>
+            <span class="seg-sub" data-i18n="intensityDetailedSub">3-5 题</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="section grid-2">
+      <div class="field">
+        <label class="section-title" for="preset" data-i18n="presetTitle">场景预设</label>
+        <select id="preset">
+          <option value="general" data-i18n="presetGeneral">通用澄清</option>
+          <option value="study" data-i18n="presetStudy">学习备考</option>
+          <option value="coding" data-i18n="presetCoding">编程技术</option>
+          <option value="writing" data-i18n="presetWriting">写作润色</option>
+          <option value="research" data-i18n="presetResearch">调研分析</option>
+          <option value="planning" data-i18n="presetPlanning">规划方案</option>
+          <option value="brainstorm" data-i18n="presetBrainstorm">创意脑暴</option>
+          <option value="custom" data-i18n="presetCustom">自定义重点</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="section-title" for="language" data-i18n="questionLangTitle">追问语言</label>
+        <select id="language">
+          <option value="auto" data-i18n="langAuto">跟随提问语言</option>
+          <option value="zh" data-i18n="langZh">始终简体中文</option>
+          <option value="en" data-i18n="langEn">Always English</option>
+        </select>
+      </div>
+    </section>
+
+    <p class="preset-hint" id="preset-hint"></p>
+
+    <section class="section hidden" id="custom-prompt-wrap">
+      <label class="section-title" for="custom-prompt" data-i18n="customPromptTitle">自定义追问侧重点</label>
+      <textarea id="custom-prompt" rows="2" placeholder="例如：优先确认我的预算、时间限制和输出格式"></textarea>
+    </section>
+
+    <section class="section toggle-stack">
+      <label class="toggle-row">
+        <input type="checkbox" id="hide-suffix" />
+        <span data-i18n="hideSuffix">在聊天记录中自动折叠注入的澄清指令</span>
+      </label>
+      <label class="toggle-row">
+        <input type="checkbox" id="auto-hide-raw" />
+        <span data-i18n="autoHideRaw">回答前模式渲染卡片时自动收起原文本列表</span>
+      </label>
+    </section>
+
+    <footer class="footer">
+      <button type="button" id="manual-parse-btn" class="parse-btn" data-i18n="manualParse">手动解析最新回复</button>
+      <span id="save-toast" class="toast" data-i18n="saved">已保存</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
