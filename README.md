@@ -1,10 +1,24 @@
-![Uploading 截屏2026-12-21 02.01.13.png…]()
-<img width="663" height="735" alt="截屏2026-12-21 01 53 30" src="https://github.com/user-attachments/assets/35368454-82ab-4a3f-9d96-509760756adb" />
 # Gemini-Antigravity-Clarify
 
 Smart clarifying questions for **Gemini Web** & **Antigravity** — ask before or after answering with configurable depth, focus presets, and minimal clickable option cards.
 
 为 **Gemini 网页端** 与 **Antigravity** 打造的智能澄清追问工具：支持回答前/后提问、三档深度、多场景预设与极简可点击选项卡片。
+
+---
+
+## Preview / 效果预览
+
+<p align="center">
+  <img src="docs/screenshots/clarify-sidebar.webp" width="560" alt="Clarify sidebar settings / Clarify 侧边栏设置">
+  <br>
+  <sub>Clarify 侧边栏设置 · Sidebar settings</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/question-card.webp" width="560" alt="Gemini clarifying question card / Gemini 追问选项卡">
+  <br>
+  <sub>回答前的追问选项卡 · Clarifying question card before answering</sub>
+</p>
 
 ---
 
@@ -24,6 +38,7 @@ Smart clarifying questions for **Gemini Web** & **Antigravity** — ask before o
 ## Structure / 目录结构
 
 ```text
+├── docs/screenshots/     # README preview screenshots
 ├── chrome-extension/     # Chrome Extension (Manifest V3) for gemini.google.com
 └── antigravity-plugin/   # Antigravity Sidebar Plugin (MCP App + synced rule)
 ```
