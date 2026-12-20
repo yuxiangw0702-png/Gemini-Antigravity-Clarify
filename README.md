@@ -8,17 +8,9 @@ Smart clarifying questions for **Gemini Web** & **Antigravity** — ask before o
 
 ## Preview / 效果预览
 
-<p align="center">
-  <img src="docs/screenshots/clarify-sidebar.webp" width="560" alt="Clarify sidebar settings / Clarify 侧边栏设置">
-  <br>
-  <sub>Clarify 侧边栏设置 · Sidebar settings</sub>
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/question-card.webp" width="560" alt="Gemini clarifying question card / Gemini 追问选项卡">
-  <br>
-  <sub>回答前的追问选项卡 · Clarifying question card before answering</sub>
-</p>
+| Clarify 侧边栏设置 · Sidebar settings | 回答前的追问选项卡 · Question card |
+| :---: | :---: |
+| <img src="docs/screenshots/clarify-sidebar.webp" width="340" alt="Clarify sidebar settings / Clarify 侧边栏设置"> | <img src="docs/screenshots/question-card.webp" width="340" alt="Gemini clarifying question card / Gemini 追问选项卡"> |
 
 ---
 
